@@ -16,7 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const project = getProject(id);
 
     if (!project) {
-        renderNotFound();
+        /* a baked <id>.html page already shows its content, so leave it
+           alone. only the old project.html?p=<id> address has nothing
+           to fall back on. */
+        if (!document.getElementById("project-page")?.dataset.project) {
+            renderNotFound();
+        }
         return;
     }
 
