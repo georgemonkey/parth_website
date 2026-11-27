@@ -1,0 +1,19 @@
+# Parth Amradkar
+
+> student engineer. rockets, drones, flight computers and other builds.
+
+every page on this site is plain html and readable without javascript.
+
+## Projects
+
+- [monkeyFMS](https://parthamradkar.com/monkeyfms.html): a flight computer im designing for my rockets. rev 0.1 is ordered. (rocketry, pcb design, esp32, in progress)
+- [bobo](https://parthamradkar.com/bobo.html): smaller size model rocket with electronic avionics (rocketry, 3d printing)
+- [teddy](https://parthamradkar.com/teddy.html): bobos big brother, w a swappable payload bay (rocketry, in progress, 3d printing)
+- [launch quad](https://parthamradkar.com/launchquad.html): bobo and teddys final test rig (drones, 3d printing, carbon fiber)
+- [rl-sys](https://parthamradkar.com/rocketsys.html): the release mechanism that drops a rocket off the quad. (rocketry, mechanisms, in progress)
+- [swift](https://parthamradkar.com/swift.html): low-cost search-and-rescue drone swarm. (drones, swarms, python, ml, winner)
+- [ardms](https://parthamradkar.com/ardms.html): autonomous flight firmware for my drones. (drones, firmware, python, embedded)
+- [test quad](https://parthamradkar.com/testquad.html): custom carbon quad i built just to test ardms. (drones, carbon fiber, testing)
+- [custom printer](https://parthamradkar.com/printer.html): the printer that built everything (3d printing, klipper, thermal dynamics)
+- [ampdetect](https://parthamradkar.com/ampdetect.html): current-based stall detection so our vex motors stop cooking. (vex, c++, data)
+- [mosquito guard](https://parthamradkar.com/chackathon.html): hackathon build — sensor box that flags mosquito breeding risk. (esp32, iot, hardware)

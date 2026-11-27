@@ -2,7 +2,7 @@
    PROJECT DATA — this is the ONLY file you touch to add a project
    =====================================================================
 
-   HOW TO ADD A NEW PROJECT (2 steps):
+   HOW TO ADD A NEW PROJECT (3 steps):
 
    1. Drop your images/videos into /assets, named like:
         assets/myproject-photo1.jpg
@@ -11,9 +11,13 @@
    2. Copy the TEMPLATE below, paste it at the TOP of the PROJECTS
       list (top = shows first in the grid), and fill in what you have.
 
-   That's it. The site automatically:
+   3. Commit (the git hook runs `node build.js`), or run it yourself.
+      That bakes the project into plain html so the site also works
+      without javascript, which is what ai models and crawlers need.
+
+   The site automatically:
       - adds a card to the home page grid
-      - creates its page at        project.html?p=<id>
+      - creates its page at        <id>.html
       - builds the gallery/lightbox, features, specs, etc.
       - cross-links it anywhere its id appears in "related"
 
@@ -89,6 +93,59 @@
 const PROJECTS = [
 
     {
+        id: "monkeyfms",
+        title: "monkeyFMS",
+        tagline: "a flight computer im designing for my rockets. rev 0.1 is ordered.",
+        tags: ["rocketry", "pcb design", "esp32", { label: "in progress", variant: "yellow" }],
+        thumbnail: "assets/monkeyfms-render.webp",
+        overview: [
+            "monkeyfms is my own flight computer. every rocket ive built so far has run on a dev board w breakout sensors wired onto a sled, which works, but its a lot of loose wire in something that gets shaken around pretty hard. this is me putting all of it on one board.",
+            "its built around an esp32-s3 w an imu, a barometer and a magnetometer on the board. there are four fin servo outputs and two pyro channels, and everything external lands on screw terminals so i can rewire on the bench without soldering.",
+            "rev 0.1 is ordered, 5 bare boards and a stencil plus parts for 3. im assembling them myself w paste and a hot plate. nothing has been powered on yet, so everything on this page is the design and not test results.",
+        ],
+        gallery: [
+            { src: "assets/monkeyfms-render.webp", caption: "rev 0.1 render" },
+            { src: "assets/monkeyfms-cad.webp",    caption: "board model in fusion" },
+        ],
+        features: [
+            "esp32-s3 module w usb-c",
+            "imu, barometer and magnetometer on one i2c bus",
+            "4 fin servo outputs, 2 aux outputs and an esc output",
+            "2 pyro channels on mosfets, fed through a separate arm switch",
+            "gps and radio uart terminals",
+            "servos run off their own 5v 3a buck, separate from the logic supply",
+            "reverse polarity protection and a power switch terminal on the battery input",
+            "buzzer, battery voltage sense and status leds for the rails and pyro channels",
+        ],
+        development: [
+            { title: "rev 0.1 — design", text: "drew the schematic and layout in kicad, then pulled the board into fusion for the renders and to design a nosecone av bay around it." },
+            { title: "ordering — stuff kept going out of stock", text: "the bmp280 i designed around turned out to be obsolete w no stock anywhere, so the barometer is now a dps368. same pinout, but it needs a different driver. the imu went from an icm-42688-p to an icm-42631, which leaves two pins i have to bridge to ground by hand during assembly. the servo buck got swapped for its sibling part too. i also caught that green leds wouldnt really light off a 3.3v rail and changed those to red before ordering." },
+            { title: "cost", text: "the whole first order came out to about $130 for 5 bare boards, a stencil and parts for 3. one populated board is roughly $25 in parts, the rest is the stencil, shipping and tax." },
+            { title: "things i havent checked yet", text: "two of the swaps arent fully verified. i havent compared the new barometers land pattern against my pads, and i dont know if the cheaper backup buzzer fits the footprint. ill find out when the boards show up." },
+        ],
+        technical: [
+            { label: "mcu",          value: "esp32-s3-wroom-1 (8mb)" },
+            { label: "imu",          value: "icm-42631" },
+            { label: "barometer",    value: "dps368" },
+            { label: "magnetometer", value: "mmc5983ma" },
+            { label: "outputs",      value: "4 fin servos, 2 aux, 1 esc" },
+            { label: "pyro",         value: "2 channels + arm switch" },
+            { label: "comms",        value: "gps uart, radio uart, usb-c" },
+            { label: "power",        value: "5v logic buck, 5v 3a servo buck, 3.3v ldo" },
+            { label: "designed in",  value: "kicad" },
+            { label: "status",       value: "rev 0.1 ordered" },
+        ],
+        future: [
+            "assemble the first board and see if it powers on",
+            "write drivers for the dps368 and the new imu",
+            "check the two footprints i couldnt verify",
+            "get it into teddy and log a flight",
+            "rev 0.2 w whatever rev 0.1 teaches me",
+        ],
+        related: ["teddy", "bobo", "rocketsys"],
+    },
+
+    {
         id: "bobo",
         title: "bobo",
         tagline: "smaller size model rocket with electronic avionics",
@@ -132,35 +189,65 @@ const PROJECTS = [
     {
         id: "teddy",
         title: "teddy",
-        tagline: "bobos big brother",
+        tagline: "bobos big brother, w a swappable payload bay",
         tags: ["rocketry", { label: "in progress", variant: "yellow" },"3d printing"],
+        thumbnail: "assets/teddy-avbay-standing.jpg",
+        thumbnailPosition: "center 40%",
         overview: [
-            "teddys bobos big brother, its still being built right now. im deciding on the control system. i can decide between tvc and roll control fins.",
-            "right now it's running an esp32-c3 on an expansion board with an mpu6050 (the version with the temp sensor), powered off a 2s pack through a mini 360 buck converter.",
+            "teddys bobos big brother, a bt80 thats still being built. its where most of my time has gone lately.",
+            "the main idea now is a modular payload system. theres a bay w a central bus and modules plug into it, so i can swap what the rocket carries without rebuilding and rewiring it every time. theres no standard way a module should plug into a rocket, so i had to come up w my own connector.",
+            "the computer side is still an esp32-c3 on an expansion board w an mpu6050, plus a bmp280 barometer on the sensor rail over i2c, all powered off a 2s pack through a mini 360 buck converter. the plan is to replace that stack w monkeyfms, the flight computer im designing. for control i went w fins, theres four servos in the fin section.",
+        ],
+        gallery: [
+            { src: "assets/teddy-avbay-standing.jpg",  caption: "av bay standing up" },
+            { src: "assets/teddy-avbay-render.png",    caption: "av bay render" },
+            { src: "assets/teddy-avbay-assembled.jpg", caption: "av bay assembled" },
+            { src: "assets/teddy-baro-rail.png",       caption: "bmp280 on the sensor rail" },
+            { src: "assets/teddy-sled-out.jpg",        caption: "computer sled slid out" },
+            { src: "assets/teddy-bench.jpg",           caption: "wiring the computer side" },
+            { src: "assets/teddy-magnet-layout.png",   caption: "magnet layout for the sled" },
+            { src: "assets/teddy-gyroid.png",          caption: "denser gyroid on the centre piece" },
+            { src: "assets/teddy-qd-plug.jpg",         caption: "quick-disconnect plug" },
+            { src: "assets/teddy-offset-payload.png",  caption: "offset demo payload" },
+            { src: "assets/teddy-fin-servos.jpg",      caption: "four servos on the fin mount" },
+            { src: "assets/teddy-fin-side.jpg",        caption: "fin section from the side" },
+            { src: "assets/teddy-fin-section.jpg",     caption: "fin section w the funnel on top" },
+            { src: "assets/teddy-funnel-sensor.jpg",   caption: "pressure sensor at the bottom of the funnel" },
         ],
         features: [
             "bt80 airframe size",
-            "esp32-c3 + mpu6050 (imu + temp)",
-            "2s battery through a buck converter",
-            "tvc or roll control fins",
+            "payload bay w a central bus and swappable modules",
+            "computer sled that slides out of its casing, held by magnets",
+            "quick-disconnect plug for payloads lower in the airframe",
+            "four servo driven fins",
+            "esp32-c3 + mpu6050 + bmp280, 2s through a buck converter",
         ],
         development: [
-            { title: "whats going on right now", text: "still working on it. the av bay is mostly done and printed i just need to decide on tvc or fins. then i can start on the fin can and motor mount" },
+            { title: "picking a connector", text: "i thought designing my own connector would be the hard part, but deciding which layout to use was harder. i had a few that all sort of worked and each one traded something off. the one that held the most securely was the hardest to swap, and the cleanest looking one probably wouldnt survive vibration." },
+            { title: "sled + magnets", text: "the computer sits on a sled that slides out of its casing so i can get to the wiring. its held by four magnets in an alternating n/s pattern (a halbach style layout), so it stays put but i can still pull it out quickly." },
+            { title: "the piece that kept getting loaded", text: "during testing i noticed a lot of load on the internal piece that guides the sled into place along a metal shaft, so i reprinted the centre of it w a much denser gyroid infill." },
+            { title: "quick-disconnect plug", text: "some payloads sit further down the airframe, away from the computer, so they connect through a quick-disconnect plug. when the nose and computer get blown off at ejection, the plug is built so the signal leads pull out first and the power leads after, so nothing lower in the rocket gets shorted on the way out." },
+            { title: "offset demo payload", text: "the first payload that lives away from the computer is a demo one. it carries a 6-axis imu, a barometer, a magnetometer, a few air quality sensors and its own parachute." },
+            { title: "fin section", text: "four servos sit in a printed mount in the fin section, one per fin. theres also a funnel on top w a pressure sensor at the bottom of it." },
+            { title: "what i learnt", text: "i couldnt rely on the printer to get a critical fit exactly right. sanding the contact surface by hand until it fit was faster than printing a whole new part. i also wish id spent more time in cad before building, i lost a lot of time regrouping after finding an oversight halfway through." },
         ],
         technical: [
-            { label: "class",   value: "bt80" },
-            { label: "compute", value: "esp32-c3 + expansion board" },
-            { label: "sensing", value: "mpu6050 (imu + temp)" },
-            { label: "power",   value: "2s → buck converter" },
-            { label: "control", value: "tbd — tvc or roll fins" },
+            { label: "class",        value: "bt80" },
+            { label: "compute",      value: "esp32-c3 + expansion board (monkeyfms next)" },
+            { label: "sensing",      value: "mpu6050 + bmp280 on the sensor rail" },
+            { label: "power",        value: "2s → mini 360 buck" },
+            { label: "control",      value: "4 fin servos" },
+            { label: "sled",         value: "slides out, 4 magnets" },
+            { label: "payload link", value: "quick-disconnect, signal breaks before power" },
         ],
         future: [
-            "decide tvc vs roll fins and build it",
-            "first launch",
+            "ground test the payload bay and the connector",
+            "first launch w at least one module installed",
+            "move the avionics onto monkeyfms",
             "air-launch like bobo",
             "model different compounds of rocket propellant, potentially subsections"
         ],
-        related: ["bobo", "launchquad", "rocketsys"],
+        related: ["monkeyfms", "bobo", "launchquad", "rocketsys"],
     },
 
     {
@@ -432,8 +519,8 @@ const PROJECTS = [
             { src: "assets/chackathon-iso.png",        caption: "case cad" },
             { src: "assets/chackathon-proto1.jpeg",    caption: "breadboard prototype" },
             { src: "assets/chackathon-dashboard.png",  caption: "the dashboard it serves itself" },
-            { src: "assets/chackathon-slide1.png",     caption: "presentation" },
-            { src: "assets/chackathon-slide2.png",     caption: "presentation" },
+            { src: "assets/chackathon-slide1.jpg",     caption: "presentation" },
+            { src: "assets/chackathon-slide2.jpg",     caption: "presentation" },
         ],
         features: [
             "temp + humidity → live breeding-risk score",
@@ -466,7 +553,7 @@ function getProject(id) {
 }
 
 function projectUrl(p) {
-    return `project.html?p=${encodeURIComponent(p.id)}`;
+    return `${encodeURIComponent(p.id)}.html`;
 }
 
 function isVideo(src) {

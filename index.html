@@ -10,6 +10,9 @@
 
     <title>Parth Amradkar</title>
 
+    <meta name="description"
+          content="parth amradkar, student engineer. rockets, drones, flight computers and other builds.">
+
     <link rel="icon"
           href="assets/pfp.png">
 
@@ -21,6 +24,15 @@
 
     <link rel="stylesheet"
           href="css/animations.css">
+
+    <!-- without javascript nothing removes the loader or fades cards in,
+         so show the page as-is -->
+    <noscript>
+        <style>
+            #loader { display: none; }
+            .reveal { opacity: 1; transform: none; }
+        </style>
+    </noscript>
 
 </head>
 
@@ -119,7 +131,21 @@ class="scroll-indicator">
 </section>
 
 <section id="featured">
-
+<!-- build:featured -->
+<a class="featured-card reveal" href="bobo.html">
+            <img class="featured-image"
+                 src="assets/bobo-nose-h.jpg"
+                 alt="bobo"
+                 loading="lazy"
+                 style="object-position:center">
+            <div class="featured-content">
+                <span class="featured-label">recent build</span>
+                <h3>bobo</h3>
+                <p>smaller size model rocket with electronic avionics</p>
+                <div class="project-tags"><span class="tag ">rocketry</span><span class="tag ">3d printing</span></div>
+            </div>
+        </a>
+<!-- /build:featured -->
 </section>
 
 <section id="projects">
@@ -142,7 +168,118 @@ all of ma work
 
 <div
 id="project-grid">
-
+<!-- build:grid -->
+<a class="project-card reveal" href="monkeyfms.html">
+            <img class="card-thumb"
+                 src="assets/monkeyfms-render.webp"
+                 alt="monkeyFMS"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>monkeyFMS</h3>
+            <p>a flight computer im designing for my rockets. rev 0.1 is ordered.</p>
+            <div class="project-tags"><span class="tag ">rocketry</span><span class="tag ">pcb design</span><span class="tag ">esp32</span><span class="tag yellow">in progress</span></div>
+        </a>
+        <a class="project-card reveal" href="bobo.html">
+            <img class="card-thumb"
+                 src="assets/bobo-nose-h.jpg"
+                 alt="bobo"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>bobo</h3>
+            <p>smaller size model rocket with electronic avionics</p>
+            <div class="project-tags"><span class="tag ">rocketry</span><span class="tag ">3d printing</span></div>
+        </a>
+        <a class="project-card reveal" href="teddy.html">
+            <img class="card-thumb"
+                 src="assets/teddy-avbay-standing.jpg"
+                 alt="teddy"
+                 loading="lazy"
+                 style="object-position:center 40%">
+            <h3>teddy</h3>
+            <p>bobos big brother, w a swappable payload bay</p>
+            <div class="project-tags"><span class="tag ">rocketry</span><span class="tag yellow">in progress</span><span class="tag ">3d printing</span></div>
+        </a>
+        <a class="project-card reveal" href="launchquad.html">
+            <img class="card-thumb"
+                 src="assets/launchquad-final-h.jpg"
+                 alt="launch quad"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>launch quad</h3>
+            <p>bobo and teddys final test rig</p>
+            <div class="project-tags"><span class="tag ">drones</span><span class="tag ">3d printing</span><span class="tag ">carbon fiber</span></div>
+        </a>
+        <a class="project-card reveal" href="rocketsys.html">
+            <img class="card-thumb"
+                 src="assets/rocketsys-latched.jpg"
+                 alt="rl-sys"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>rl-sys</h3>
+            <p>the release mechanism that drops a rocket off the quad.</p>
+            <div class="project-tags"><span class="tag ">rocketry</span><span class="tag ">mechanisms</span><span class="tag yellow">in progress</span></div>
+        </a>
+        <a class="project-card reveal" href="swift.html">
+            <img class="card-thumb"
+                 src="assets/swift-finishedbuild.jpeg"
+                 alt="swift"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>swift</h3>
+            <p>low-cost search-and-rescue drone swarm.</p>
+            <div class="project-tags"><span class="tag ">drones</span><span class="tag ">swarms</span><span class="tag ">python</span><span class="tag ">ml</span><span class="tag ">winner</span></div>
+        </a>
+        <a class="project-card reveal" href="ardms.html">
+            <img class="card-thumb"
+                 src="assets/ardms-testrig.jpeg"
+                 alt="ardms"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>ardms</h3>
+            <p>autonomous flight firmware for my drones.</p>
+            <div class="project-tags"><span class="tag ">drones</span><span class="tag ">firmware</span><span class="tag ">python</span><span class="tag ">embedded</span></div>
+        </a>
+        <a class="project-card reveal" href="testquad.html">
+            <img class="card-thumb"
+                 src="assets/testquad-carbonframe.jpg"
+                 alt="test quad"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>test quad</h3>
+            <p>custom carbon quad i built just to test ardms.</p>
+            <div class="project-tags"><span class="tag ">drones</span><span class="tag ">carbon fiber</span><span class="tag ">testing</span></div>
+        </a>
+        <a class="project-card reveal" href="printer.html">
+            <img class="card-thumb"
+                 src="assets/printer-v2-close.jpg"
+                 alt="custom printer"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>custom printer</h3>
+            <p>the printer that built everything</p>
+            <div class="project-tags"><span class="tag ">3d printing</span><span class="tag ">klipper</span><span class="tag ">thermal dynamics</span></div>
+        </a>
+        <a class="project-card reveal" href="ampdetect.html">
+            <img class="card-thumb"
+                 src="assets/ampdetect-graph1.png"
+                 alt="ampdetect"
+                 loading="lazy"
+                 style="object-position:top">
+            <h3>ampdetect</h3>
+            <p>current-based stall detection so our vex motors stop cooking.</p>
+            <div class="project-tags"><span class="tag ">vex</span><span class="tag ">c++</span><span class="tag ">data</span></div>
+        </a>
+        <a class="project-card reveal" href="chackathon.html">
+            <img class="card-thumb"
+                 src="assets/chackathon-finished1.jpeg"
+                 alt="mosquito guard"
+                 loading="lazy"
+                 style="object-position:center">
+            <h3>mosquito guard</h3>
+            <p>hackathon build — sensor box that flags mosquito breeding risk.</p>
+            <div class="project-tags"><span class="tag ">esp32</span><span class="tag ">iot</span><span class="tag ">hardware</span></div>
+        </a>
+<!-- /build:grid -->
 </div>
 
 </section>

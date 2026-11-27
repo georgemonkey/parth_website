@@ -1,12 +1,18 @@
 /* =====================================================================
-   PROJECT PAGE RENDERER — fills project.html from PROJECTS data.
-   URL format:  project.html?p=<id>     (e.g. project.html?p=printer)
+   PROJECT PAGE RENDERER — fills a project page from PROJECTS data.
+   URL format:  <id>.html               (e.g. printer.html)
+   The <id>.html pages are baked by build.js using these same renderers,
+   so they already have their content before this script runs.
+   project.html?p=<id> is the old url format and still works.
    Empty/missing fields hide their section automatically.
 ===================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const id = new URLSearchParams(location.search).get("p");
+    /* static pages (<id>.html, made by build.js) carry their id on <main>.
+       project.html?p=<id> still works for old links. */
+    const id = new URLSearchParams(location.search).get("p")
+            || document.getElementById("project-page")?.dataset.project;
     const project = getProject(id);
 
     if (!project) {
@@ -31,7 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ---- helpers ---- */
 
 function el(id) {
-    return document.getElementById(id);
+    const node = document.getElementById(id);
+    /* build.js marks sections that had no content as hidden */
+    node?.removeAttribute("hidden");
+    return node;
 }
 
 /* accepts a string or an array of paragraphs */
